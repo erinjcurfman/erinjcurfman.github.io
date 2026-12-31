@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erin Curfman portfolio</title>
+<meta name="claude:search" content="Portfolio website for an instructional design leader and researcher. Visitors move between Home, About, Course Design, Research, Interactive Systems, Writing and CV, and can try a six-question self-assessment of an AI session based on the SAMURAI framework. Dark banner with bright geometric shapes and a script signature over clean reading pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: black banner with geometric shapes on top, one reading column (max 46rem) beneath, cards in a wrapping grid */
+  --ink:#16171d; --muted:#565a68; --paper:#fbfaf8; --card:#ffffff; --line:#e2dfda;
+  --accent:#3558c8; --accent-ink:#ffffff;
+  --blue:#4f74e0; --orange:#f26a3d; --teal:#2bb7ae; --pink:#d661cf; --yellow:#f4b83c; --mint:#8ed8a9;
+  --banner:#0b0b10; --banner-ink:#f5f4f1;
+  --display:"Outfit","Segoe UI",system-ui,sans-serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eeecea;--muted:#a9adba;--paper:#14151a;--card:#1d1f27;--line:#343745;--accent:#8fa8f5;--accent-ink:#0b0b10;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#eeecea;--muted:#a9adba;--paper:#14151a;--card:#1d1f27;--line:#343745;--accent:#8fa8f5;--accent-ink:#0b0b10;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+img{max-width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.banner{background:var(--banner);color:var(--banner-ink)}
+.banner-art{display:block;line-height:0}
+.banner-art img{width:100%;height:auto;min-height:120px;max-height:300px;object-fit:cover;object-position:50% 50%}
+.banner-inner{max-width:68rem;margin:0 auto;padding:.9rem 1.25rem 0}
+.tag{font-family:var(--display);font-weight:500;font-size:1.02rem;color:#e4e2dd;margin:0 0 .8rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{font-family:var(--display);font-weight:500;font-size:.98rem;color:#d9d7d2;text-decoration:none;padding:.6rem .85rem;border-radius:.5rem .5rem 0 0}
+nav a:hover{color:#fff;background:rgba(255,255,255,.1)}
+nav a[aria-current="page"]{background:var(--paper);color:var(--ink)}
+</style>
+<header class="banner">
+  <a class="banner-art" href="#home"><img src="images/banner.jpg" alt="Erin Curfman" width="1584" height="304"></a>
+  <div class="banner-inner">
+    <p class="tag">Instructional design leadership | AI, learning, language, and writing</p>
+    <nav aria-label="Sections">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#about" data-view="about">About</a>
+      <a href="#course-design" data-view="course-design">Course Design</a>
+      <a href="#research" data-view="research">Research</a>
+      <a href="#systems" data-view="systems">Interactive Systems</a>
+      <a href="#writing" data-view="writing">Writing</a>
+      <a href="#cv" data-view="cv">CV</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{max-width:68rem;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.view{display:none} .view.on{display:block}
+.prose{max-width:46rem}
+.prose p{margin:0 0 1rem}
+.lede{font-size:1.3rem;line-height:1.5;margin:0 0 1.5rem;max-width:44rem}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;margin-bottom:1rem}
+h2{font-size:1.45rem;font-weight:600;margin:2.25rem 0 .75rem}
+h3{font-size:1.1rem;font-weight:600;margin:0 0 .35rem}
+.kicker{font-family:var(--display);font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1.5rem}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--blue));border-radius:.6rem;padding:1.15rem 1.2rem;display:flex;flex-direction:column;gap:.4rem}
+.card p{margin:0;color:var(--muted)}
+.card a{font-family:var(--display);font-weight:600;margin-top:auto;padding-top:.5rem}
+.note{border-left:4px solid var(--yellow);background:var(--card);padding:.75rem 1rem;margin:1.25rem 0;border-radius:0 .4rem .4rem 0;color:var(--muted);max-width:46rem}
+</style>
+<main>
+
+<section class="view" id="view-home">
+  <p class="kicker">Riyadh, Saudi Arabia</p>
+  <h1>Erin Curfman, Ed.D.</h1>
+  <p class="lede">Instructional design leader and researcher in Riyadh. I design learning systems for universities and study how generative AI is changing learning, language, and writing.</p>
+  <div class="cards">
+    <div class="card" style="--c:var(--blue)"><h3>Faculty development on Coursera</h3><p>Fifteen asynchronous courses for university faculty, including a certificate series aligned to Advance HE fellowship.</p><a href="#course-design">See the case study</a></div>
+    <div class="card" style="--c:var(--orange)"><h3>AI, learning, and writing research</h3><p>Open datasets and published work on what generative AI does to student writing.</p><a href="#research">See the research</a></div>
+    <div class="card" style="--c:var(--teal)"><h3>Interactive systems</h3><p>Small tools that teach a process and support the people using it. Try the SAMURAI self-assessment.</p><a href="#systems">See the systems</a></div>
+  </div>
+</section>
+
+<section class="view" id="view-about">
+  <h1>About</h1>
+  <div class="prose">
+    <p>I direct the Educational Effectiveness Unit at Prince Sultan University's Teaching and Learning Center and have worked in Saudi higher education since 2009. My work sits where three things meet: designing courses and faculty development programs, building the assessment systems that show whether they work, and researching what generative AI does to learning, language, and writing.</p>
+    <p>Before education I was a reporter, and I still approach design the way I approached a story: find out what is actually happening, then explain it clearly.</p>
+    <h2>Current roles</h2>
+    <p>Director, Educational Effectiveness Unit, Teaching and Learning Center, Prince Sultan University<br>Lecturer and Instructional Design and Development Coordinator, Preparatory Year Program<br>Coordinator, Female English Department, Preparatory Year Program</p>
+    <h2>Education</h2>
+    <p>Ed.D., Instructional Design and Performance Technology, Baker University (2026)<br>Master's degree, Columbia University Graduate School of Journalism</p>
+  </div>
+</section>
+
+<style>
+.case{display:grid;gap:1rem;max-width:46rem;margin:1.25rem 0}
+.case div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:.4rem;padding:.9rem 1.1rem}
+.case p{margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.25rem;margin-top:1rem}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
+figcaption{padding:.7rem .9rem;font-size:.95rem;color:var(--muted)}
+.soon{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:.5rem 0 0}
+.soon li{border:1px dashed var(--line);border-radius:2rem;padding:.3rem .9rem;color:var(--muted);font-size:.95rem}
+</style>
+<section class="view" id="view-course-design">
+  <p class="kicker">Case study</p>
+  <h1>Faculty development on Coursera</h1>
+  <p class="lede">The Course Design Institute and the Higher Education Teaching and Learning Certificate Program (HETLCP), offered by Prince Sultan University.</p>
+  <p class="prose"><strong>My roles:</strong> course designer, video editor, and Coursera administrator.</p>
+  <div class="case">
+    <div style="--c:var(--orange)"><h3>The problem</h3><p>The university wanted faculty development that staff could complete asynchronously. Two needs sat behind that: orienting new faculty to the university's course policies and course design practice, and offering a full certificate series that prepares faculty to apply successfully for Advance HE fellowships.</p></div>
+    <div style="--c:var(--blue)"><h3>The people</h3><p>University faculty as learners: new arrivals for the Course Design Institute, and faculty pursuing fellowship for the HETLCP series. The video content came from Teaching and Learning Center staff and Advance HE fellows who had previously run the material as live workshops.</p></div>
+    <div style="--c:var(--teal)"><h3>The mapped solution</h3><p>I converted those live workshops into asynchronous courses on Coursera: designing the course structure, editing the recorded sessions into short video segments, building the activities and assessments, and administering the platform across cohorts.</p></div>
+    <div style="--c:var(--pink)"><h3>What changed after evaluation</h3><p>After the first year of the HETLCP series, I evaluated it and realigned it for the next cohort. Each module, activity, and assessment was mapped to a specific part of the Advance HE application, and the application documents and framework guides were built into the coursework, so that completing the series produces the material a fellowship application needs.</p></div>
+    <div style="--c:var(--yellow)"><h3>Scale</h3><p>Fifteen courses, delivered from 2023 to 2025 under the university's partnership with Coursera.</p></div>
+  </div>
+  <h2>Inside the courses</h2>
+  <div class="shots">
+    <figure><img src="images/hetlcp-module.jpg" alt="HETLCP module page listing short videos on each Area of Activity in the fellowship framework" width="1188" height="626"><figcaption>HETLCP: a module built around the Reflective Account of Practice, with a short video for each Area of Activity in the application.</figcaption></figure>
+    <figure><img src="images/cdi-module.jpg" alt="Course Design Institute module page listing videos, readings and discussion prompts on activities and assessments" width="1188" height="694"><figcaption>Course Design Institute: the module on designing activities and assessments, mixing short videos, readings, and discussion prompts.</figcaption></figure>
+    <figure><img src="images/cdi-course-map-rubric.jpg" alt="Peer review rubric for the Integrated Course Map assignment" width="1142" height="652"><figcaption>Course Design Institute: faculty complete an Integrated Course Map and review each other's work against a short rubric.</figcaption></figure>
+    <figure><img src="images/ai-in-education-module.jpg" alt="AI in Education course module on AI for content generation" width="1188" height="694"><figcaption>HETLCP: the AI in Education, Teaching and Learning course, opening with AI competencies for teachers and students.</figcaption></figure>
+  </div>
+  <h2>More case studies in preparation</h2>
+  <ul class="soon"><li>Nudge course</li><li>Mentorship course</li><li>Moodle versions of the faculty series</li></ul>
+</section>
+
+<style>
+.pubs{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.9rem;max-width:50rem}
+.pubs li{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.15rem}
+.pubs .type{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pubs .t{font-family:var(--display);font-weight:600;font-size:1.08rem;margin:.15rem 0 .25rem}
+.pubs p{margin:0;color:var(--muted)}
+</style>
+<section class="view" id="view-research">
+  <h1>Research</h1>
+  <p class="lede">I study what generative AI does to learning, language, and writing. Much of my evidence comes from university students writing in English as a second language, and I publish the underlying data openly so others can test the findings.</p>
+  <ul class="pubs">
+    <li><div class="type">Conference paper, IEEE</div><div class="t">Bridging the Performance-Learning Gap: The SAMURAI Framework for Assessing Learner Autonomy in GenAI-Mediated Writing</div><p>2026 Ninth International Women in Data Science Conference at Prince Sultan University (WiDS PSU). <a href="https://doi.org/10.1109/WiDSPSU69342.2026.00028">doi.org/10.1109/WiDSPSU69342.2026.00028</a></p></li>
+    <li><div class="type">Preprint, co-author</div><div class="t">A Cross-Sector Delphi Consensus on AI Evaluation Practices Showing Broad Agreement</div><p>Multi-author Delphi consensus study (Manheim et al., 2026). <a href="https://www.alphaxiv.org/abs/2611.cross-sector-ai-evaluation-delphi">Read on alphaXiv</a></p></li>
+    <li><div class="type">Open dataset</div><div class="t">Architectural Fingerprints Corpus: AI-generated and learner essays across four rhetorical modes in entry-level academic writing</div><p>612 academic essays: 384 generated by three leading large language models and 228 written by A2 to B1 second-language learners under examination. <a href="https://doi.org/10.5281/zenodo.20995741">doi.org/10.5281/zenodo.20995741</a></p></li>
+    <li><div class="type">Open dataset</div><div class="t">The Cognitive Fingerprint of Human Learning vs. AI Mediation</div><p>Lexical metrics for 423 undergraduate essays by Arabic-L1 English learners. Corrected version. <a href="https://doi.org/10.5281/zenodo.24200818">doi.org/10.5281/zenodo.24200818</a></p></li>
+  </ul>
+  <p class="note">Further manuscripts are under peer review and will be listed here when published.</p>
+  <p class="prose">Profiles: <a href="https://orcid.org/0009-0009-7759-1754">ORCID</a>, <a href="https://scholar.google.com/citations?user=mWpQOqkAAAAJ">Google Scholar</a>, <a href="https://www.alphaxiv.org/@dr-erin-curfman">alphaXiv</a></p>
+</section>
+
+<style>
+.tool{background:var(--card);border:1px solid var(--line);border-radius:.7rem;padding:1.4rem;margin-top:1rem;max-width:50rem}
+.zones{display:grid;grid-template-columns:2fr 3fr 2fr;gap:.4rem;margin:1rem 0 .25rem}
+.zone{border-radius:.4rem;padding:.5rem .6rem;font-size:.85rem;font-family:var(--display);font-weight:600;color:#0b0b10}
+.zone small{display:block;font-weight:500;font-size:.8rem}
+.z1{background:var(--mint)} .z2{background:var(--yellow)} .z3{background:#f39a7c}
+fieldset{border:0;border-top:1px solid var(--line);padding:1rem 0 .25rem;margin:0}
+legend{font-family:var(--display);font-weight:600;padding:0 .5rem 0 0;float:left;width:100%;margin-bottom:.5rem}
+.opts{display:flex;flex-wrap:wrap;gap:.45rem;clear:both}
+.opts label{border:1.5px solid var(--line);border-radius:2rem;padding:.35rem .85rem;cursor:pointer;font-size:.98rem;background:var(--paper)}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label:has(input:checked){background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opts label:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:2px}
+.btn{font:600 1rem var(--display);background:var(--accent);color:var(--accent-ink);border:0;border-radius:.5rem;padding:.7rem 1.2rem;cursor:pointer;margin-top:1.1rem}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);margin-left:.5rem}
+#sam-msg{color:var(--orange);font-weight:600;margin:.75rem 0 0;min-height:1.4em}
+#sam-result{margin-top:1.25rem;border-top:3px solid var(--ink);padding-top:1rem}
+#sam-result[hidden]{display:none}
+.lvl{font-family:var(--display);font-weight:700;font-size:1.5rem;margin:0 0 .25rem}
+.pill{display:inline-block;border-radius:2rem;padding:.15rem .7rem;font:600 .85rem var(--display);color:#0b0b10;margin-bottom:.6rem}
+.fine{font-size:.95rem;color:var(--muted)}
+#sam-result ul{margin:.25rem 0 1rem;padding-left:1.2rem}
+</style>
+<section class="view" id="view-systems">
+  <h1>Interactive Systems</h1>
+  <p class="lede">Small tools that teach a process and give people the support they need at the moment they need it. Each one is written up the same way: the problem, the people, and the mapped solution.</p>
+
+  <h2>SAMURAI self-assessment <span class="fine">(prototype)</span></h2>
+  <div class="prose">
+    <p><strong>The problem.</strong> AI can produce polished work without the writer doing the thinking, and it is hard to tell from the inside which kind of session you just had.</p>
+    <p><strong>The people.</strong> Students, and anyone else who writes with AI and wants to keep learning while they do.</p>
+    <p><strong>The mapped solution.</strong> Six questions about one AI session place it on the seven levels of the SAMURAI framework and suggest one step toward the level the framework treats as the goal, Utilization.</p>
+  </div>
+  <p class="note"><strong>Private by design.</strong> No account, no tracking, and nothing leaves your browser. This tool never reads your conversations or your writing. It is a self-reflection, not an AI detector: it cannot tell whether any text was written by AI.</p>
+
+  <div class="tool">
+    <h3>Think of one recent session where you used AI for a piece of work</h3>
+    <div class="zones" aria-hidden="true">
+      <div class="zone z1">Enhancement<small>Levels 1 to 2</small></div>
+      <div class="zone z2">Transformation<small>Levels 3 to 5</small></div>
+      <div class="zone z3">Risk<small>Levels 6 to 7</small></div>
+    </div>
+    <form id="sam-form" novalidate>
+      <fieldset><legend>1. What did you mainly ask the AI to do?</legend><div class="opts">
+        <label><input type="radio" name="task" id="task-spell" value="spell">Fix spelling or grammar</label>
+        <label><input type="radio" name="task" id="task-words" value="words">Suggest words</label>
+        <label><input type="radio" name="task" id="task-critique" value="critique">Critique my draft</label>
+        <label><input type="radio" name="task" id="task-test" value="test">Test my understanding</label>
+        <label><input type="radio" name="task" id="task-create" value="create">Build something new with me directing</label>
+        <label><input type="radio" name="task" id="task-produce" value="produce">Produce the work for me</label></div></fieldset>
+      <fieldset><legend>2. Who wrote the first draft?</legend><div class="opts">
+        <label><input type="radio" name="draft" id="draft-me" value="me">I did</label>
+        <label><input type="radio" name="draft" id="draft-both" value="both">We alternated</label>
+        <label><input type="radio" name="draft" id="draft-ai" value="ai">The AI did</label></div></fieldset>
+      <fieldset><legend>3. What did you do with the AI's output?</legend><div class="opts">
+        <label><input type="radio" name="output" id="output-rethink" value="rethink">Used it to rethink my own work</label>
+        <label><input type="radio" name="output" id="output-some" value="some">Accepted some, rejected some</label>
+        <label><input type="radio" name="output" id="output-asis" value="asis">Accepted it as it was</label></div></fieldset>
+      <fieldset><legend>4. Did you check the output for errors?</legend><div class="opts">
+        <label><input type="radio" name="check" id="check-corrected" value="corrected">Yes, and I corrected some</label>
+        <label><input type="radio" name="check" id="check-clean" value="clean">Yes, and found none</label>
+        <label><input type="radio" name="check" id="check-skimmed" value="skimmed">I skimmed it</label>
+        <label><input type="radio" name="check" id="check-no" value="no">No</label></div></fieldset>
+      <fieldset><legend>5. Could you explain the finished work without the AI open?</legend><div class="opts">
+        <label><input type="radio" name="explain" id="explain-yes" value="yes">Yes</label>
+        <label><input type="radio" name="explain" id="explain-partly" value="partly">Partly</label>
+        <label><input type="radio" name="explain" id="explain-no" value="no">Not really</label></div></fieldset>
+      <fieldset><legend>6. Whose ideas are in the final version?</legend><div class="opts">
+        <label><input type="radio" name="ideas" id="ideas-mine" value="mine">Mostly mine</label>
+        <label><input type="radio" name="ideas" id="ideas-shared" value="shared">Shared</label>
+        <label><input type="radio" name="ideas" id="ideas-ai" value="ai">Mostly the AI's</label></div></fieldset>
+      <button class="btn" type="submit" id="sam-go">See my level</button><button class="btn ghost" type="button" id="sam-reset">Start again</button>
+      <p id="sam-msg" role="status"></p>
+    </form>
+    <div id="sam-result" hidden aria-live="polite">
+      <p class="lvl" id="sam-level"></p>
+      <span class="pill" id="sam-zone"></span>
+      <p id="sam-desc"></p>
+      <p><strong>One step toward Utilization:</strong> <span id="sam-step"></span></p>
+      <p class="fine" id="sam-whyhead"><strong>Why this level</strong></p>
+      <ul class="fine" id="sam-why"></ul>
+      <p class="fine">This is a self-reflection based only on your answers. It is not an AI detector and cannot tell whether any text was written by AI. The levels come from a published framework (Curfman, 2026) and have not yet been validated in classroom studies. The questions and the scoring rule are a first draft.</p>
+    </div>
+  </div>
+  <p class="fine prose" style="margin-top:.75rem">Framework source: <a href="https://doi.org/10.1109/WiDSPSU69342.2026.00028">Bridging the Performance-Learning Gap: The SAMURAI Framework for Assessing Learner Autonomy in GenAI-Mediated Writing</a>. A browser plugin version is planned.</p>
+
+  <h2>CLO Decoder</h2>
+  <div class="case">
+    <div style="--c:var(--pink)"><h3>The pitch</h3><p>A short decoder at the top of each unit that tells students, in plain language, what they are learning, where they practise it, and where it is checked.</p></div>
+    <div style="--c:var(--orange)"><h3>The problem</h3><p>At the end of a course, students rate their confidence on each course learning outcome (CLO) in an exit survey. Those ratings run far higher than their results on final exams and other direct measures. Students are being asked to judge outcomes they cannot connect to anything they did, so the survey tells the assessment cycle very little.</p></div>
+    <div style="--c:var(--blue)"><h3>The people</h3><p>Foundation-year students studying in English as a second language, their instructors, and the coordinators who rely on survey results in the yearly assessment cycle.</p></div>
+    <div style="--c:var(--teal)"><h3>The mapped solution</h3><p>Each unit on the Moodle course page opens with a "What am I learning?" panel, titled in English and Arabic. It is a short table with four columns: what I can do after this unit, where I practise it, where it is checked, and the course outcome it belongs to. Two rules keep it honest. The decoder covers only what the unit teaches, and it never claims an outcome the unit does not address.</p></div>
+    <div style="--c:var(--yellow)"><h3>Next</h3><p>A short ungraded self-check in each unit, and an end-of-course page that sets students' self-ratings beside their results before they answer the exit survey.</p></div>
+  </div>
+  <div class="shots">
+    <figure><img src="images/clo-decoder-unit.jpg" alt="Unit 1 on the course page, with the unit banner followed by the What am I learning panel" width="814" height="655"><figcaption>Unit 1 on the course page: the unit banner, then the "What am I learning?" panel before any lesson material.</figcaption></figure>
+    <figure><img src="images/clo-decoder-table.jpg" alt="The decoder table with columns I can, Where I practise it, Where it is checked, and Course outcome" width="814" height="436"><figcaption>The decoder for Unit 1: three "I can" statements, each tied to a page in the book, the task that checks it, and one course outcome.</figcaption></figure>
+  </div>
+
+  <h2>In development</h2>
+  <div class="cards">
+    <div class="card" style="--c:var(--yellow)"><h3>Course alignment mapper</h3><p>Outcomes to activities to assessments on one map, with a template to download.</p></div>
+    <div class="card" style="--c:var(--mint)"><h3>AI-use decision guide for instructors</h3><p>Helps a teacher decide when AI support helps learning in a task and when it replaces it.</p></div>
+  </div>
+</section>
+
+<section class="view" id="view-writing">
+  <h1>Writing</h1>
+  <div class="prose">
+    <h2 style="margin-top:.5rem">The Middle and the East</h2>
+    <p><a href="https://themiddleandtheeast.substack.com">My Substack</a>, on where words come from, what they carry, and what I have learned from years of living and working in the Middle East. Each piece starts from a word or phrase and follows its history, mixing etymology with memory.</p>
+    <p class="note">First essays are in preparation. Links will be added here as pieces are published.</p>
+  </div>
+</section>
+
+<section class="view" id="view-cv">
+  <h1>CV</h1>
+  <div class="prose">
+    <p class="note">A full, downloadable CV is being updated and will be posted here.</p>
+    <h2>Experience</h2>
+    <p><strong>Prince Sultan University</strong>, Riyadh. Director, Educational Effectiveness Unit; Lecturer and Instructional Design and Development Coordinator. 2021 to present.<br>
+    <strong>University of Prince Mugrin</strong>. Curriculum Designer and Lecturer, Academic Writing. 2014 to 2020.<br>
+    <strong>University of Hail</strong>. Multimedia Coordinator and Data Analyst; English Lecturer. 2010 to 2014.<br>
+    <strong>Taibah University</strong>. English Language Instructor. 2009 to 2010.<br>
+    <strong>Columbia University Graduate School of Journalism</strong>, New York. Administrative Coordinator. 2003 to 2007.<br>
+    <strong>Idaho Statesman</strong>. News and business reporter. 2001 to 2002.</p>
+    <h2>Education</h2>
+    <p>Ed.D., Instructional Design and Performance Technology, Baker University, 2026<br>
+    Master's degree, Columbia University Graduate School of Journalism<br>
+    Bachelor's degree, Communication and Media Studies, Southern Oregon University</p>
+  </div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:1.5rem 1.25rem 2.5rem}
+.foot{max-width:68rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;color:var(--muted);font-size:.95rem}
+.foot a{font-family:var(--display);font-weight:500}
+</style>
+<footer><div class="foot">
+  <span>© Erin Curfman</span>
+  <a href="https://www.linkedin.com/in/erincurfman/">LinkedIn</a>
+  <a href="https://orcid.org/0009-0009-7759-1754">ORCID</a>
+  <a href="https://github.com/erinjcurfman">GitHub</a>
+  <a href="https://www.alphaxiv.org/@dr-erin-curfman">alphaXiv</a>
+  <span>No tracking. No cookies.</span>
+</div></footer>
+
+<script>
+// ---------- views (hash routing) ----------
+var VIEWS=['home','about','course-design','research','systems','writing','cv'];
+function show(){
+  var v=(location.hash||'#home').slice(1); if(VIEWS.indexOf(v)<0) v='home';
+  VIEWS.forEach(function(n){document.getElementById('view-'+n).classList.toggle('on',n===v);});
+  document.querySelectorAll('nav a').forEach(function(a){ if(a.dataset.view===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+}
+addEventListener('hashchange',function(){show();scrollTo(0,0);}); show();
+
+// ---------- SAMURAI self-assessment ----------
+var LEVELS={
+ 1:{name:'Substitution',zone:'Enhancement',z:'z1',desc:'The AI did a mechanical job for you, such as checking spelling. In the SAMURAI framework this pattern is associated with low risk to learning, with benefits limited to the surface of the text.',step:'Before you accept a correction, try to say why the original was wrong.'},
+ 2:{name:'Augmentation',zone:'Enhancement',z:'z1',desc:'The AI helped at the level of words, such as offering synonyms. In the SAMURAI framework this pattern is associated with low risk to learning and surface-level improvement.',step:'Pick two suggested words and ask the AI to quiz you on when each one fits.'},
+ 3:{name:'Modification',zone:'Transformation',z:'z2',desc:'You wrote the draft and used the AI to critique it, deciding what to accept and what to reject. The framework places this in the zone educators aim for.',step:'After the critique, ask the AI to question you about one change you rejected and why.'},
+ 4:{name:'Utilization',zone:'Transformation',z:'z2',desc:'You used the AI to test and explain your own understanding. The framework names this level the goal: you remain the one doing the thinking.',step:'You are there. Keep the habit: ask to be quizzed on your reasoning before you finish.'},
+ 5:{name:'Redefinition',zone:'Transformation',z:'z2',desc:'You directed the AI as a junior partner to make something new. The framework treats this as productive while you stay in control, and notes that it can slide toward Agentic use.',step:'Pause and explain the main idea aloud without looking at the AI output. Then ask it to challenge your explanation.'},
+ 6:{name:'Agentic',zone:'Risk',z:'z3',desc:'The AI did most of the thinking in this session. In the SAMURAI framework this pattern is associated with polished output that the writer may not be able to explain or reproduce.',step:'Choose one paragraph and ask the AI to quiz you on its reasoning before you use it.'},
+ 7:{name:'Incompetence (unrecognised errors)',zone:'Risk',z:'z3',desc:'The output was used without the checking needed to catch mistakes. In the SAMURAI framework this level describes AI use where errors or invented facts go unrecognised. It describes one way of using the tool on one occasion, not a person.',step:'Check three specific claims in the output against a source you trust, then ask the AI to quiz you on what you found.'}
+};
+var BASE={spell:1,words:2,critique:3,test:4,create:5,produce:6};
+function score(a){
+  var why=[], level=BASE[a.task];
+  var offloaded = a.task==='produce' || (a.draft==='ai' && a.ideas==='ai') || (a.explain==='no' && a.ideas!=='mine');
+  var unchecked = a.check==='no' && a.output==='asis';
+  if(offloaded){
+    level=6;
+    if(a.task==='produce') why.push('You asked the AI to produce the work.');
+    if(a.draft==='ai' && a.ideas==='ai') why.push('The AI wrote the first draft and most of the ideas are its own.');
+    if(a.explain==='no' && a.ideas!=='mine') why.push('You said you could not really explain the finished work without the AI.');
+  } else {
+    why.push('Your main request to the AI matches level '+level+'.');
+  }
+  if(unchecked && (offloaded || a.explain==='no')){
+    level=7; why.push('You accepted the output as it was and did not check it for errors.');
+  } else if(level<6 && (a.check==='no' || a.check==='skimmed')){
+    why.push('Note: you did not fully check the output. Unchecked output is what the framework links to level 7.');
+  }
+  return {level:level,why:why};
+}
+var QS=['task','draft','output','check','explain','ideas'];
+function answers(){var a={};QS.forEach(function(q){var el=document.querySelector('input[name="'+q+'"]:checked');a[q]=el?el.value:null;});return a;}
+function render(a){
+  var r=score(a), L=LEVELS[r.level];
+  document.getElementById('sam-level').textContent='Level '+r.level+': '+L.name;
+  var z=document.getElementById('sam-zone'); z.textContent=L.zone+' zone'; z.className='pill '+L.z;
+  document.getElementById('sam-desc').textContent=L.desc;
+  document.getElementById('sam-step').textContent=L.step;
+  var ul=document.getElementById('sam-why'); ul.innerHTML='';
+  r.why.forEach(function(w){var li=document.createElement('li');li.textContent=w;ul.appendChild(li);});
+  document.getElementById('sam-result').hidden=false;
+}
+var shown=false;
+document.getElementById('sam-form').addEventListener('submit',function(e){
+  e.preventDefault(); var a=answers(), missing=QS.filter(function(q){return !a[q];});
+  var msg=document.getElementById('sam-msg');
+  if(missing.length){msg.textContent='Please answer all six questions. '+missing.length+' left.';return;}
+  msg.textContent=''; shown=true; render(a); snap();
+});
+document.getElementById('sam-reset').addEventListener('click',function(){
+  document.getElementById('sam-form').reset(); document.getElementById('sam-result').hidden=true; document.getElementById('sam-msg').textContent=''; shown=false; snap();
+});
+document.getElementById('sam-form').addEventListener('change',snap);
+// keep answers across a page refresh in the preview host (nothing is sent anywhere)
+function snap(){ try{ var h=window.claude&&window.claude.hot; if(h&&h.snapshot) h.snapshot(function(){return {a:answers(),shown:shown};}); }catch(e){} }
+function restore(d){ if(!d||!d.a) return; QS.forEach(function(q){ if(d.a[q]){var el=document.querySelector('input[name="'+q+'"][value="'+d.a[q]+'"]'); if(el) el.checked=true;} }); if(d.shown){shown=true;render(answers());} }
+try{ var hot=window.claude&&window.claude.hot; if(hot&&hot.ready) hot.ready(restore); }catch(e){}
+if(typeof module!=='undefined') module.exports={score:score};
+</script>
+</body>
+</html>
