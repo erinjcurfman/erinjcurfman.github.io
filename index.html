@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erin Curfman portfolio</title>
-<meta name="claude:search" content="Portfolio website for an instructional design leader and researcher. Visitors move between Home, About, Course Design, Research, Interactive Systems, Writing and CV, and can try a six-question self-assessment of an AI session based on the SAMURAI framework. Plain white pages with a serif name header, one blue accent, and project thumbnails. Also links to an interactive systems map of a university assessment cycle.">
+<meta name="claude:search" content="Portfolio website for an instructional design leader and researcher. Visitors move between Home, About, Course Design, Research, Interactive Systems, Writing and CV, and can try a six-question self-assessment of an AI session based on the SAMURAI framework. Navy banner with a gold kicker and a large serif name over plain white pages with project thumbnails. Also links to an interactive systems map of a university assessment cycle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* layout: plain name header with a thin rule, one reading column (max 46rem), project tiles in a wrapping grid. One accent colour. */
   --ink:#1b1d22; --muted:#5b6070; --paper:#ffffff; --card:#ffffff; --soft:#f5f6f8; --line:#dfe1e6;
-  --accent:#1f4b99; --accent-ink:#ffffff;
+  --accent:#1f2a4a; --accent-ink:#ffffff;
   --display:"Source Serif 4",Georgia,serif; --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ecebe8;--muted:#a6abb8;--paper:#15161a;--card:#1b1d23;--soft:#1d1f25;--line:#353844;--accent:#9db7f2;--accent-ink:#10131a;color-scheme:dark}}
-:root[data-theme="dark"]{--ink:#ecebe8;--muted:#a6abb8;--paper:#15161a;--card:#1b1d23;--soft:#1d1f25;--line:#353844;--accent:#9db7f2;--accent-ink:#10131a;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ecebe8;--muted:#a6abb8;--paper:#15161a;--card:#1b1d23;--soft:#1d1f25;--line:#353844;--accent:#9db7f2;--accent-ink:#10131a;--link:#9db7f2;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ecebe8;--muted:#a6abb8;--paper:#15161a;--card:#1b1d23;--soft:#1d1f25;--line:#353844;--accent:#9db7f2;--accent-ink:#10131a;--link:#9db7f2;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
 h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
-a{color:var(--accent)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--link,#1f4b99)} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 img{max-width:100%;height:auto;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -28,17 +28,21 @@ img{max-width:100%;height:auto;display:block}
 <body>
 
 <style>
-.site{border-bottom:1px solid var(--line)}
-.site-inner{max-width:68rem;margin:0 auto;padding:1.4rem 1.25rem 0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 2rem}
-.name{font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--ink);text-decoration:none}
-.tag{color:var(--muted);font-size:.95rem;margin:0;flex-basis:100%}
-nav{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;flex-basis:100%;margin-top:.6rem}
-nav a{font-weight:600;font-size:.98rem;color:var(--muted);text-decoration:none;padding:.5rem 0 .65rem;border-bottom:2px solid transparent;margin-bottom:-1px}
-nav a:hover{color:var(--ink)}
-nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+/* navy banner modelled on the course unit banners: gold kicker, bold serif name, light sans line */
+.site{background:#1f2a4a;color:#fff}
+.site-inner{max-width:68rem;margin:0 auto;padding:2rem 1.25rem 0}
+.site .kick{font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#f0b03f;margin:0 0 .35rem}
+.name{display:block;font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.1;color:#fff;text-decoration:none}
+.tag{color:#dfe3ee;font-size:1.05rem;margin:.5rem 0 0}
+nav{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;margin-top:1.3rem}
+nav a{font-weight:600;font-size:.98rem;color:#c9cfdf;text-decoration:none;padding:.55rem 0 .7rem;border-bottom:3px solid transparent}
+nav a:hover{color:#fff}
+nav a[aria-current="page"]{color:#fff;border-bottom-color:#f0b03f}
+.site a:focus-visible{outline-color:#f0b03f}
 </style>
 <header class="site">
   <div class="site-inner">
+    <p class="kick">Instructional design &middot; Research &middot; Riyadh</p>
     <a class="name" href="#home">Erin Curfman, Ed.D.</a>
     <p class="tag">Instructional design leadership. AI, learning, language, and writing.</p>
     <nav aria-label="Sections">
@@ -78,7 +82,6 @@ h3{font-size:1.1rem;font-weight:600;margin:0 0 .35rem}
 <main>
 
 <section class="view" id="view-home">
-  <p class="kicker">Riyadh, Saudi Arabia</p>
   <h1>Instructional design leader and researcher.</h1>
   <p class="lede">I design learning systems for universities and study how generative AI is changing learning, language, and writing.</p>
   <h2>Selected work</h2>
@@ -194,7 +197,8 @@ legend{font-family:var(--body);font-weight:700;padding:0 .5rem 0 0;float:left;wi
     <div><h3>How a center can build one</h3><p>List every step in the cycle with its owner, timing, governing policy, and form or tool. Write one plain sentence for what the person must do and one for why. Link each step to the step it hands off to. Then publish it as the single place everyone is sent, and update it when the cycle changes.</p></div>
   </div>
   <div class="shots">
-    <figure><a href="systems-map.html"><img src="images/systems-map.jpg" alt="The systems map: five roles as rows and the stages Plan, Implement, Monitor, Review and Update as columns" width="1300" height="700"></a><figcaption><a href="systems-map.html">Open the interactive map.</a> It uses generalised example content. A first version runs inside a university assessment hub.</figcaption></figure>
+    <figure><a href="systems-map.html"><img src="images/systems-map.jpg" alt="The systems map: five roles as rows and the stages Plan, Implement, Monitor, Review and Update as columns" width="1300" height="700"></a><figcaption><a href="systems-map.html">Open the interactive map.</a> It uses generalised example content.</figcaption></figure>
+    <figure><img src="images/assessment-map-original.jpg" alt="The first version of the map, titled Institutional Assessment Week 2026, with five stage columns and boxes coloured by role" width="1400" height="780"><figcaption>An example in use: the first version, built for Institutional Assessment Week 2026 at Prince Sultan University, where each box opens its form, tool, or guide.</figcaption></figure>
   </div>
 
   <h2>SAMURAI self-assessment <span class="fine">(prototype)</span></h2>
