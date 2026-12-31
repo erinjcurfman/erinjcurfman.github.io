@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment cycle systems map | Erin Curfman</title>
+<meta name="description" content="An interactive map of a university assessment cycle: who does what, when, under which policy. Generalised example content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1d22;--muted:#5b6070;--paper:#ffffff;--soft:#f5f6f8;--line:#dfe1e6;--accent:#1f4b99;--accent-ink:#fff;--tint:#e9eef8;--mark:#fff4cf;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#ecebe8;--muted:#a6abb8;--paper:#15161a;--soft:#1d1f25;--line:#353844;--accent:#9db7f2;--accent-ink:#10131a;--tint:#232a3b;--mark:#4a4020;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.5 var(--sans)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:78rem;margin:0 auto;padding:1.25rem 1.25rem 3rem}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:1.25rem}
+.top a{text-decoration:none;font-weight:600}
+h1{font:600 clamp(1.6rem,3.2vw,2.1rem)/1.2 var(--serif);margin:0 0 .4rem;text-wrap:balance}
+.lede{max-width:46rem;margin:0 0 .5rem;color:var(--ink)}
+.fine{font-size:.9rem;color:var(--muted)}
+.controls{display:grid;gap:.75rem;margin:1.25rem 0;padding:.9rem 1rem;background:var(--soft);border:1px solid var(--line);border-radius:.5rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.ctl > span{font-weight:600;font-size:.9rem;min-width:6.5rem}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:2rem;padding:.25rem .8rem;cursor:pointer;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:.5rem}
+.grid{display:grid;grid-template-columns:9.5rem repeat(5,minmax(11.5rem,1fr));min-width:68rem}
+.grid > div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:.5rem}
+.grid > div:nth-child(6n){border-right:0}
+.grid > div:nth-last-child(-n+6){border-bottom:0}
+.stage{background:var(--accent);color:var(--accent-ink);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;text-align:center}
+.stage small{display:block;font-weight:400;letter-spacing:0;text-transform:none;opacity:.9}
+.corner{background:var(--soft)}
+.role{background:var(--soft);font-weight:700;font-size:.95rem;position:sticky;left:0;z-index:1}
+.role small{display:block;font-weight:400;color:var(--muted);font-size:.82rem;margin-top:.15rem}
+.cell{display:flex;flex-direction:column;gap:.4rem;min-height:4.5rem}
+.item{text-align:left;width:100%;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.35rem;padding:.45rem .55rem;cursor:pointer}
+.item:hover{background:var(--tint)}
+.item b{display:block;font-weight:600;line-height:1.3}
+.item .when{display:block;font-size:.8rem;color:var(--muted);margin-top:.15rem}
+.item .more{display:none;font-size:.86rem;margin-top:.3rem}
+.item .pol{display:none;font-size:.78rem;margin-top:.35rem;border:1px solid var(--line);border-radius:.25rem;padding:.05rem .35rem;width:fit-content;color:var(--muted)}
+.full .item .more{display:block}
+.policy .item .pol{display:block}
+.item.now{background:var(--mark)}
+.item.open{outline:2px solid var(--accent);outline-offset:1px}
+.dim{opacity:.32}
+.loop{margin:.75rem 0 0;color:var(--muted);font-size:.95rem}
+.panel{margin-top:1.25rem;border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.15rem;background:var(--soft);max-width:60rem}
+.panel[hidden]{display:none}
+.panel h2{font:600 1.25rem/1.25 var(--serif);margin:0 0 .25rem}
+.panel dl{display:grid;grid-template-columns:9rem 1fr;gap:.35rem 1rem;margin:.75rem 0 0}
+.panel dt{font-weight:600;color:var(--muted);font-size:.9rem}
+.panel dd{margin:0}
+.panel .link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.close{float:right;border:1px solid var(--line);background:var(--paper);border-radius:.35rem;padding:.2rem .6rem;cursor:pointer}
+@media (max-width:640px){.panel dl{grid-template-columns:1fr}.panel dt{margin-top:.4rem}.ctl > span{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="index.html#systems">&larr; Erin Curfman, Interactive Systems</a><span class="fine">Example content: a generalised university. Not any one institution's policy.</span></div>
+
+<h1>Who does what, when: an assessment cycle on one page</h1>
+<p class="lede">Find your row, follow it across the cycle, and choose any box for the detail. Everyone else's work stays in view, so you can see where yours fits.</p>
+
+<div class="controls" id="controls">
+  <div class="ctl" id="roles" role="group" aria-label="Role"><span>I am</span></div>
+  <div class="ctl" id="times" role="group" aria-label="Time of term"><span>It is now</span></div>
+  <div class="ctl" role="group" aria-label="Detail"><span>Show me</span>
+    <button class="chip" id="depth-need" aria-pressed="true">Need to know</button>
+    <button class="chip" id="depth-nice" aria-pressed="false">Nice to know as well</button>
+    <button class="chip" id="policy" aria-pressed="false">The policy behind each step</button>
+  </div>
+</div>
+<p class="fine" id="status" role="status"></p>
+
+<div class="scroll" tabindex="0" aria-label="Assessment cycle map, scrolls sideways on small screens">
+  <div class="grid" id="grid"></div>
+</div>
+<p class="loop">Update feeds the next cycle's Plan: approved actions and revised standards become next year's assessment plans.</p>
+
+<section class="panel" id="panel" hidden aria-live="polite">
+  <button class="close" id="close">Close</button>
+  <p class="fine" id="p-where"></p>
+  <h2 id="p-title" tabindex="-1"></h2>
+  <p id="p-need"></p>
+  <dl>
+    <dt>When</dt><dd id="p-when"></dd>
+    <dt>Why it matters</dt><dd id="p-nice"></dd>
+    <dt>Policy behind it</dt><dd id="p-policy"></dd>
+    <dt>What you use</dt><dd id="p-tool"></dd>
+    <dt>Hands off to</dt><dd id="p-next"></dd>
+  </dl>
+</section>
+</div>
+
+<script>
+(function (root) {
+  'use strict';
+  var STAGES = [['plan', 'Plan', 'Decide what to measure'], ['implement', 'Implement', 'Teach and collect evidence'], ['monitor', 'Monitor', 'Check as you go'], ['review', 'Review', 'Report and judge'], ['update', 'Update', 'Act on findings']];
+  var ROLES = [['students', 'Students', 'Learn, and report on their learning'], ['instructors', 'Instructors', 'Teach and assess each section'], ['coordinators', 'Course coordinators', 'Hold one course together across sections'], ['quality', 'Program quality leads', 'Chairs and quality representatives'], ['center', 'Teaching and learning center', 'Supports, verifies, and reports']];
+  var TIMES = [['pre', 'Before term'], ['early', 'Weeks 1 to 4'], ['mid', 'Weeks 5 to 10'], ['late', 'Weeks 11 to 15'], ['post', 'After exams'], ['between', 'Between cycles']];
+
+  // Example content, generalised from a working university assessment cycle.
+  var ITEMS = [
+    { id: 'plan-form', role: 'coordinators', stage: 'plan', when: ['pre', 'early'], title: 'Complete the course assessment plan', need: 'Say which outcomes are assessed this cycle, with which tasks, and what result counts as met.', nice: 'A plan written before teaching starts is what makes end-of-term results comparable across sections.', policy: 'Assessment policy: every course outcome is assessed on a published schedule.', tool: 'Course assessment plan template', next: ['checklist', 'teach'] },
+    { id: 'checklist', role: 'coordinators', stage: 'plan', when: ['early'], title: 'Run the completion checklist', need: 'Self-check the plan before you submit it.', nice: 'Most returned plans fail on the same few gaps. The checklist catches them in ten minutes.', policy: 'Assessment policy: plans are submitted complete by the stated deadline.', tool: 'Plan completion checklist', next: ['session'] },
+    { id: 'collection', role: 'quality', stage: 'plan', when: ['pre'], title: 'Find your program in the data collection plan', need: 'Confirm which courses and outcomes your program reports on this cycle.', nice: 'Programs rotate through outcomes over several years. Knowing this year\u2019s share prevents both gaps and wasted effort.', policy: 'Quality assurance handbook: program outcomes follow a multi-year collection schedule.', tool: 'Program data collection plan', next: ['plan-form'] },
+    { id: 'session', role: 'center', stage: 'plan', when: ['early'], title: 'Run the planning session and office hours', need: 'Offer one working session and drop-in hours while plans are being written.', nice: 'Help offered at the moment of writing replaces weeks of corrections afterwards.', policy: 'Center mandate: support precedes review.', tool: 'Session outline and booking page', next: ['teach'] },
+
+    { id: 'teach', role: 'instructors', stage: 'implement', when: ['early', 'mid', 'late'], title: 'Teach, assess, and collect evidence by section', need: 'Use the planned tasks and record results outcome by outcome, for your own section.', nice: 'Section-level results let a course see whether a weak outcome is a course problem or a section problem.', policy: 'Assessment policy: evidence is recorded per outcome and per section.', tool: 'Evidence templates in the course toolkit', next: ['log', 'report'] },
+    { id: 'ai-policy', role: 'instructors', stage: 'implement', when: ['early'], title: 'Publish the AI-use rule for each assessed task', need: 'Tell students, per task, what use of AI is allowed.', nice: 'A rule stated per task is easier for students to follow and makes results easier to interpret later.', policy: 'Academic integrity policy: permitted tools are stated for each assessment.', tool: 'Task-level AI-use statement', next: ['audit'] },
+    { id: 'survey-video', role: 'students', stage: 'implement', when: ['late'], title: 'Watch the one-minute survey video', need: 'See what the course exit survey is for before it opens.', nice: 'Students who know how their answers are used give more considered ratings.', policy: 'Survey policy: students are told the purpose and use of every survey.', tool: 'One-minute explainer video', next: ['exit-survey'] },
+
+    { id: 'log', role: 'coordinators', stage: 'monitor', when: ['mid', 'late'], title: 'Keep the running action log current', need: 'Note each issue and decision as it happens, and carry open items into the next report.', nice: 'A live log means the end-of-term report is assembled from notes, not rebuilt from memory.', policy: 'Assessment policy: actions from earlier cycles are tracked to closure.', tool: 'Running action log', next: ['report'] },
+    { id: 'audit', role: 'instructors', stage: 'monitor', when: ['mid'], title: 'Audit your instruments for exposure', need: 'Check each assessed task for reuse, ceiling effects, and how far AI could complete it.', nice: 'An exposed instrument produces high scores that say little about learning.', policy: 'Assessment policy: instruments are reviewed for validity each cycle.', tool: 'Instrument exposure audit', next: ['report'] },
+    { id: 'verify', role: 'center', stage: 'monitor', when: ['mid', 'late'], title: 'Verify a rotating sample of courses', need: 'Screen a sample of courses against a short fixed list of checks.', nice: 'Program-level scores can hide course-level discrepancies. A second, lighter check finds them without adding coordinator workload.', policy: 'Quality assurance handbook: independent verification on a rotation.', tool: 'Short verification screen', next: ['score'] },
+
+    { id: 'report', role: 'instructors', stage: 'review', when: ['post'], title: 'Write the course report', need: 'Report results per outcome, explain them, and propose actions. Run the completeness check before submitting.', nice: 'The explanation matters more than the number: it is what the next person acts on.', policy: 'Course report requirement: one report per course per term.', tool: 'Course report template and completeness check', next: ['rollup', 'score'] },
+    { id: 'rollup', role: 'quality', stage: 'review', when: ['post'], title: 'Complete the program data sheet and outcome roll-up', need: 'Bring course results together under each program outcome.', nice: 'The roll-up is where a pattern across courses first becomes visible.', policy: 'Accreditation standard: program outcomes are assessed with direct evidence.', tool: 'Program data sheet', next: ['approve'] },
+    { id: 'exit-survey', role: 'students', stage: 'review', when: ['late', 'post'], title: 'Take the course exit survey', need: 'Rate how well you can now do each course outcome.', nice: 'Your ratings are read beside exam results. Large differences between the two are followed up.', policy: 'Survey policy: every course is surveyed, and responses are anonymous.', tool: 'Course exit survey', next: ['rollup'] },
+    { id: 'score', role: 'center', stage: 'review', when: ['post'], title: 'Score reports with the reporting rubric', need: 'Two raters score each report, then agree a moderated result.', nice: 'Scoring the quality of reporting, not the students\u2019 results, keeps the focus on honest analysis.', policy: 'Quality assurance handbook: reports are reviewed against a published rubric.', tool: 'Reporting rubric', next: ['annual'] },
+    { id: 'annual', role: 'center', stage: 'review', when: ['post', 'between'], title: 'Assemble the annual assessment report', need: 'Combine program findings into the institutional record.', nice: 'This is the document leadership and accreditors read. It should be traceable back to course evidence.', policy: 'Accreditation standard: the institution reviews assessment results annually.', tool: 'Annual report outline', next: ['handbook'] },
+
+    { id: 'approve', role: 'quality', stage: 'update', when: ['between'], title: 'Approve improvement actions', need: 'Decide which proposed actions go ahead. Outcomes that stay weak across cycles get a design brief.', nice: 'A recurring weak outcome usually needs a design change, not another reminder.', policy: 'Assessment policy: each unmet outcome has an approved action and an owner.', tool: 'Improvement action form and design brief', next: ['plan-form'] },
+    { id: 'handbook', role: 'center', stage: 'update', when: ['between'], title: 'Carry findings into the handbook and policy', need: 'Revise standards, templates, and guidance in light of the cycle.', nice: 'If a finding never changes a template or a rule, the same problem returns next year.', policy: 'Quality assurance handbook: reviewed annually.', tool: 'Handbook change log', next: ['training'] },
+    { id: 'training', role: 'center', stage: 'update', when: ['between', 'pre'], title: 'Set the next training series', need: 'Plan workshops and office hours around what this cycle showed people found hard.', nice: 'Training built from the cycle\u2019s own findings is attended, because it answers questions people actually had.', policy: 'Center mandate: annual faculty development plan.', tool: 'Training calendar', next: ['session'] },
+    { id: 'closing', role: 'students', stage: 'update', when: ['between', 'early'], title: 'See what changed because of your feedback', need: 'Read a short notice of the changes made after last term\u2019s survey.', nice: 'Showing the result of feedback is the strongest reason for the next group to give it.', policy: 'Survey policy: results and resulting actions are reported back to students.', tool: 'You said, we did notice', next: [] }
+  ];
+
+  function label(list, key) { for (var i = 0; i < list.length; i++) if (list[i][0] === key) return list[i][1]; return key; }
+  function whenText(it) { return it.when.map(function (w) { return label(TIMES, w); }).join(', '); }
+  function byId(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+
+  // Checks used by the test and at start-up.
+  function validate() {
+    var errs = [], seen = {};
+    ITEMS.forEach(function (it) {
+      if (seen[it.id]) errs.push('duplicate id ' + it.id); seen[it.id] = 1;
+      if (label(ROLES, it.role) === it.role) errs.push(it.id + ': unknown role');
+      if (label(STAGES, it.stage) === it.stage) errs.push(it.id + ': unknown stage');
+      it.when.forEach(function (w) { if (label(TIMES, w) === w) errs.push(it.id + ': unknown time ' + w); });
+      ['title', 'need', 'nice', 'policy', 'tool'].forEach(function (k) { if (!it[k]) errs.push(it.id + ': missing ' + k); });
+      it.next.forEach(function (n) { if (!byId(n)) errs.push(it.id + ': hands off to unknown ' + n); });
+    });
+    return errs;
+  }
+
+  function init(doc) {
+    var state = { role: 'all', time: 'all', full: false, policy: false, open: null };
+    var grid = doc.getElementById('grid');
+    function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function chip(parent, key, text, group) {
+      var b = el('button', 'chip', text); b.type = 'button'; b.dataset.key = key;
+      b.addEventListener('click', function () { state[group] = key; if (root.scrollTo && group === 'role') {} render(); });
+      parent.appendChild(b); return b;
+    }
+    chip(doc.getElementById('roles'), 'all', 'Everyone', 'role');
+    ROLES.forEach(function (r) { chip(doc.getElementById('roles'), r[0], r[1], 'role'); });
+    chip(doc.getElementById('times'), 'all', 'Any time', 'time');
+    TIMES.forEach(function (t) { chip(doc.getElementById('times'), t[0], t[1], 'time'); });
+
+    grid.appendChild(el('div', 'corner'));
+    STAGES.forEach(function (s) { var d = el('div', 'stage', s[1]); d.appendChild(el('small', null, s[2])); grid.appendChild(d); });
+    ROLES.forEach(function (r) {
+      var rd = el('div', 'role', r[1]); rd.dataset.role = r[0]; rd.appendChild(el('small', null, r[2])); grid.appendChild(rd);
+      STAGES.forEach(function (s) {
+        var cell = el('div', 'cell'); cell.dataset.role = r[0];
+        ITEMS.filter(function (it) { return it.role === r[0] && it.stage === s[0]; }).forEach(function (it) {
+          var b = el('button', 'item'); b.type = 'button'; b.id = 'item-' + it.id; b.dataset.id = it.id;
+          b.appendChild(el('b', null, it.title));
+          b.appendChild(el('span', 'when', whenText(it)));
+          b.appendChild(el('span', 'more', it.need));
+          b.appendChild(el('span', 'pol', it.policy.split(':')[0]));
+          b.addEventListener('click', function () { openItem(it.id, true); });
+          cell.appendChild(b);
+        });
+        grid.appendChild(cell);
+      });
+    });
+
+    function openItem(id, focus) {
+      state.open = id; render();
+      var it = byId(id), panel = doc.getElementById('panel');
+      doc.getElementById('p-where').textContent = label(ROLES, it.role) + ' \u00b7 ' + label(STAGES, it.stage);
+      doc.getElementById('p-title').textContent = it.title;
+      doc.getElementById('p-need').textContent = it.need;
+      doc.getElementById('p-when').textContent = whenText(it);
+      doc.getElementById('p-nice').textContent = it.nice;
+      doc.getElementById('p-policy').textContent = it.policy;
+      doc.getElementById('p-tool').textContent = it.tool + ' (example; a live map links the form or download here)';
+      var nx = doc.getElementById('p-next'); nx.textContent = '';
+      if (!it.next.length) nx.textContent = 'The next cycle.';
+      it.next.forEach(function (n, i) {
+        var t = byId(n), b = el('button', 'link', t.title); b.type = 'button';
+        b.addEventListener('click', function () { openItem(n, true); });
+        if (i) nx.appendChild(doc.createTextNode('; '));
+        nx.appendChild(b); nx.appendChild(doc.createTextNode(' (' + label(ROLES, t.role) + ')'));
+      });
+      panel.hidden = false;
+      if (focus) { var h = doc.getElementById('p-title'); h.focus({ preventScroll: true }); if (panel.scrollIntoView) panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+    doc.getElementById('close').addEventListener('click', function () {
+      var id = state.open; state.open = null; doc.getElementById('panel').hidden = true; render();
+      var b = id && doc.getElementById('item-' + id); if (b) b.focus();
+    });
+    doc.getElementById('depth-need').addEventListener('click', function () { state.full = false; render(); });
+    doc.getElementById('depth-nice').addEventListener('click', function () { state.full = true; render(); });
+    doc.getElementById('policy').addEventListener('click', function () { state.policy = !state.policy; render(); });
+
+    function render() {
+      Array.prototype.forEach.call(doc.querySelectorAll('#roles .chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === state.role)); });
+      Array.prototype.forEach.call(doc.querySelectorAll('#times .chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.key === state.time)); });
+      doc.getElementById('depth-need').setAttribute('aria-pressed', String(!state.full));
+      doc.getElementById('depth-nice').setAttribute('aria-pressed', String(state.full));
+      doc.getElementById('policy').setAttribute('aria-pressed', String(state.policy));
+      grid.classList.toggle('full', state.full); grid.classList.toggle('policy', state.policy);
+      Array.prototype.forEach.call(grid.querySelectorAll('[data-role]'), function (d) { d.classList.toggle('dim', state.role !== 'all' && d.dataset.role !== state.role); });
+      var mine = 0, now = 0;
+      ITEMS.forEach(function (it) {
+        var b = doc.getElementById('item-' + it.id);
+        var isNow = state.time !== 'all' && it.when.indexOf(state.time) >= 0;
+        b.classList.toggle('now', isNow); b.classList.toggle('open', state.open === it.id);
+        if (state.role === 'all' || it.role === state.role) { mine++; if (isNow) now++; }
+      });
+      var who = state.role === 'all' ? 'Everyone' : label(ROLES, state.role);
+      doc.getElementById('status').textContent = state.time === 'all'
+        ? who + ': ' + mine + ' step' + (mine === 1 ? '' : 's') + ' across the cycle.'
+        : who + ', ' + label(TIMES, state.time).toLowerCase() + ': ' + now + ' of ' + mine + ' step' + (mine === 1 ? '' : 's') + ' active now (highlighted).';
+    }
+    render();
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { ITEMS: ITEMS, ROLES: ROLES, STAGES: STAGES, TIMES: TIMES, validate: validate };
+  if (root && root.document) init(root.document);
+})(typeof window !== 'undefined' ? window : null);
+</script>
+</body>
+</html>
